@@ -1,0 +1,43 @@
+NEON STRIKE 8P — Unity C#版 導入手順
+
+【必要環境】
+- Unity 2021.3 LTS 以降
+- 3D（Core）プロジェクト
+- 追加アセット／外部パッケージ不要（Unity標準機能のみ）
+
+【導入】
+1. Unity Hubで「3D (Core)」プロジェクトを作成します。
+2. Projectウィンドウの Assets フォルダを開きます。
+3. NeonStrike8P.cs を Assets にコピーします。
+4. Hierarchy の空いている場所で右クリック → Create Empty を選びます。
+5. 作成したオブジェクト名を NeonStrike8P にします。
+6. Inspector の Add Component から NeonStrike8P を追加します。
+7. 上部の Play を押すとタイトル画面が表示されます。
+
+【操作】
+W/A/S/D：移動
+マウス：視点・照準
+左クリック：パンチ／射撃
+右クリック：キック
+E：ガード／ジャストガード
+C：格闘・銃器切り替え
+0：素手
+1 / 2 / 3：ライフル／ショットガン／ロケット
+SPACE：ジャンプ
+SHIFT：ダッシュ
+R：リロード
+G：手榴弾
+F：手榴弾補給箱を設置（手榴弾3個消費）
+Q：必殺技（ゲージ100%）
+Z：コマンド表
+ESC：一時停止
+
+【重要：元HTML版からの変更点】
+- Three.jsの代わりにUnity標準の3Dオブジェクト・カメラ・物理レイキャストを使用しています。
+- PeerJS/WebRTCによるオンライン対戦は、この単一C#ファイルには移植していません。Unityで最大8人オンラインを実現するには、Unity Relay + Netcode for GameObjects等の通信パッケージとサービス設定が別途必要です。
+- ブラウザのHTML/CSSロビー、ブラウザ用タッチ操作、PeerJSの部屋ID、プロフィールのlocalStorageはUnity UI／通信環境に合わせて再実装する必要があります。
+- CPU戦、練習、チュートリアル、ボス戦、3種類の武器、格闘、ガード／ジャストガード、手榴弾、補給箱、アイテム、必殺技、4種類のステージ、スキン補正、時間・得点条件を中心に移植しています。効果音・オンライン・一部のプロフィール機能は未移植です。
+
+【入力設定】
+このスクリプトはUnityの旧Input Manager（Input.GetAxis / Input.GetKey）を使っています。
+Unityの Project Settings → Player → Active Input Handling を「Both」または「Input Manager (Old)」にしてください。
